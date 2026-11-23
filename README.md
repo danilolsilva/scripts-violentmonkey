@@ -6,6 +6,7 @@ Testados no Google Chrome com Violentmonkey.
 | Script | O que faz | Instalar |
 | --- | --- | --- |
 | **YouTube – data e hora exatas nos cards** | Troca o "Transmitido há 2 anos" por início → fim exatos da live, ou data/hora de publicação do vídeo | [instalar](https://raw.githubusercontent.com/danilolsilva/scripts-violentmonkey/main/youtube-data-hora.user.js) |
+| **YouTube – marcar onde parei (Ctrl+clique)** | Marca com "Parei aqui" o último vídeo que você abriu com Ctrl+clique numa lista | [instalar](https://raw.githubusercontent.com/danilolsilva/scripts-violentmonkey/main/youtube-marcar-onde-parei.user.js) |
 | **YouTube: desativar atalho "/"** | Impede que a tecla "/" jogue o foco para a pesquisa do YouTube | [instalar](https://raw.githubusercontent.com/danilolsilva/scripts-violentmonkey/main/youtube-desativar-atalho-pesquisa.user.js) |
 | **Instagram – barra de progresso nos vídeos** | Barra clicável e arrastável nos vídeos, com tempo atual e duração | [instalar](https://raw.githubusercontent.com/danilolsilva/scripts-violentmonkey/main/instagram-barra-progresso.user.js) |
 | **Instagram – data e hora exatas nas postagens** | Acrescenta a data e hora exatas ao "3 h", "2 sem." etc., inclusive na aba Reels | [instalar](https://raw.githubusercontent.com/danilolsilva/scripts-violentmonkey/main/instagram-data-hora.user.js) |
@@ -43,6 +44,22 @@ Passando o mouse, aparecem o dia da semana e os segundos.
 - **Onde funciona:** abas do canal (Vídeos, Ao vivo — inclusive alternando "Mais recentes / Mais antigos"), página inicial, barra lateral da página de vídeo e busca.
 - **Como funciona:** os cards não trazem a hora exata, então o script consulta a mesma API interna que o player do YouTube usa (`/youtubei/v1/player`, ~10 KB por vídeo; nada é reproduzido). Só consulta os cards que estão na tela ou perto dela, até 4 por vez, e guarda o resultado no armazenamento do script para não consultar de novo.
 - **Busca:** se outra extensão já estiver mostrando a data completa, o script não duplica.
+
+## YouTube – marcar onde parei (Ctrl+clique)
+
+Arquivo: [`youtube-marcar-onde-parei.user.js`](youtube-marcar-onde-parei.user.js)
+
+Para quem vai abrindo os vídeos de uma lista em abas novas (por exemplo, as lives de um canal em "Mais antigos"):
+
+- **Ctrl+clique** (ou clique do meio) num vídeo: o card ganha contorno azul e o selo **"▶ Parei aqui"**.
+- Os vídeos abertos antes ficam com o selo **"✓ Aberto"**.
+- Cada lista tem o seu "Parei aqui" (a aba Ao vivo de um canal, a aba Vídeos, uma playlist...).
+- As marcações ficam salvas e aparecem também em outras abas do YouTube.
+
+No menu do Violentmonkey (ícone da extensão, com o YouTube aberto):
+
+- **Ir até onde parei**: rola a lista, carregando mais vídeos se precisar, até o card marcado.
+- **Tirar o "Parei aqui" desta lista** e **Limpar todas as marcações**.
 
 ## YouTube: desativar atalho "/"
 
