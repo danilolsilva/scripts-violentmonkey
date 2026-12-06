@@ -13,6 +13,7 @@ Testados no Google Chrome com Violentmonkey.
 | **Instagram – data e hora exatas nas postagens** | Acrescenta a data e hora exatas ao "3 h", "2 sem." etc., inclusive na aba Reels | [instalar](https://raw.githubusercontent.com/danilolsilva/scripts-violentmonkey/main/instagram-data-hora.user.js) |
 | **Instagram – corrige posts que abrem invisíveis** | Impede que o bloqueador de anúncios esconda posts normais por causa de comentários como "Adorei" | [instalar](https://raw.githubusercontent.com/danilolsilva/scripts-violentmonkey/main/instagram-posts-invisiveis.user.js) |
 | **Futemax – sem pop-ups e abas novas** | Bloqueia pop-unders e abas novas e roda os players em sandbox | [instalar](https://raw.githubusercontent.com/danilolsilva/scripts-violentmonkey/main/futemax-antipopup.user.js) |
+| **YouTube – Exibição de data** *(de terceiros: kor-bim)* | Troca o "há X" pela data na busca, playlists, página do vídeo e Shorts | [Greasy Fork](https://greasyfork.org/scripts/561532) |
 
 ## Como instalar
 
@@ -129,6 +130,8 @@ Arquivo: [`instagram-posts-invisiveis.user.js`](instagram-posts-invisiveis.user.
 - Roda em `document-start` e no contexto da página (`@inject-into page`), porque precisa corrigir o texto antes de o bloqueador ver.
 - Efeito colateral: ao copiar um comentário com essas palavras, o caractere invisível vai junto.
 
+**Alternativa direto no AdBlock:** a regra culpada é um snippet da lista *ABP Anti-Circumvention* (`instagram.com#$#hide-if-contains-visible-text '/Ad|…|Patrocinado|…/' 'article>div[class]' 'span[class]'`), com a expressão sem âncoras. O arquivo [`adblock-instagram-filtros.txt`](adblock-instagram-filtros.txt) tem uma exceção que desliga essa regra e a mesma regra com `^…$` (só o rótulo exato), para colar em AdBlock → engrenagem → **Customize** → **Edit** (AdBlock 6.47.0+). Use isso **ou** o script, não os dois. As linhas foram geradas da lista de 17/11/2026; se a eyeo mudar a regra, a exceção deixa de casar e a regra nova volta a valer. Não foi testado dentro do AdBlock.
+
 ## Futemax – sem pop-ups e abas novas
 
 Arquivo: [`futemax-antipopup.user.js`](futemax-antipopup.user.js)
@@ -142,6 +145,14 @@ O site abre pop-unders e abas novas no primeiro clique, e os players (iframes de
 
 O `@match` pega todos os sites porque o script precisa rodar dentro dos iframes dos players, que estão em domínios que mudam o tempo todo. Na primeira linha ele verifica se está no Futemax (ou num iframe embutido nele) e, se não estiver, não faz nada.
 
+## Scripts de terceiros
+
+### YouTube – Exibição de data (유튜브 날짜 표시기)
+
+Arquivo: [`youtube-datas.user.js`](youtube-datas.user.js), de **kor-bim**, publicado no [Greasy Fork](https://greasyfork.org/scripts/561532) sob licença MIT. Está aqui **sem alterações**; as atualizações continuam vindo do Greasy Fork, do próprio autor. Para instalar, use a [página dele no Greasy Fork](https://greasyfork.org/scripts/561532).
+
+Troca o "há X" pela data e hora (sem manter o relativo) na busca, em playlists, na página do vídeo e nos Shorts. Em português ele não age nos cards das abas do canal (o código procura textos como "ago" e "전", não "há"); para esses, use o *YouTube – data e hora exatas nos cards*. Usados juntos, o nosso percebe a data que ele já colocou e não duplica.
+
 ## Limitações
 
 - As APIs usadas (YouTube `youtubei/v1/player` e Instagram `api/v1/media/…/info`) são internas e não oficiais. Se mudarem, a parte que depende delas para de funcionar (no Instagram, só a data dos Reels; o resto continua).
@@ -149,4 +160,4 @@ O `@match` pega todos os sites porque o script precisa rodar dentro dos iframes 
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](LICENSE), exceto [`youtube-datas.user.js`](youtube-datas.user.js), que é de kor-bim (também MIT; os direitos são do autor, conforme o cabeçalho do arquivo).
