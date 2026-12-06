@@ -7,6 +7,7 @@ Testados no Google Chrome com Violentmonkey.
 | --- | --- | --- |
 | **YouTube – data e hora exatas nos cards** | Troca o "Transmitido há 2 anos" por início → fim exatos da live, ou data/hora de publicação do vídeo | [instalar](https://raw.githubusercontent.com/danilolsilva/scripts-violentmonkey/main/youtube-data-hora.user.js) |
 | **YouTube – marcar onde parei (Ctrl+clique)** | Marca com "Parei aqui" o último vídeo que você abriu com Ctrl+clique numa lista | [instalar](https://raw.githubusercontent.com/danilolsilva/scripts-violentmonkey/main/youtube-marcar-onde-parei.user.js) |
+| **YouTube – atalhos de velocidade (. , ;)** | `.` acelera e `,` desacelera de 1 em 1 (até 10x), `;` volta ao normal — só com o vídeo tocando | [instalar](https://raw.githubusercontent.com/danilolsilva/scripts-violentmonkey/main/youtube-velocidade-atalhos.user.js) |
 | **YouTube: desativar atalho "/"** | Impede que a tecla "/" jogue o foco para a pesquisa do YouTube | [instalar](https://raw.githubusercontent.com/danilolsilva/scripts-violentmonkey/main/youtube-desativar-atalho-pesquisa.user.js) |
 | **Instagram – barra de progresso nos vídeos** | Barra clicável e arrastável nos vídeos, com tempo atual e duração | [instalar](https://raw.githubusercontent.com/danilolsilva/scripts-violentmonkey/main/instagram-barra-progresso.user.js) |
 | **Instagram – data e hora exatas nas postagens** | Acrescenta a data e hora exatas ao "3 h", "2 sem." etc., inclusive na aba Reels | [instalar](https://raw.githubusercontent.com/danilolsilva/scripts-violentmonkey/main/instagram-data-hora.user.js) |
@@ -60,6 +61,25 @@ No menu do Violentmonkey (ícone da extensão, com o YouTube aberto):
 
 - **Ir até onde parei**: rola a lista, carregando mais vídeos se precisar, até o card marcado.
 - **Tirar o "Parei aqui" desta lista** e **Limpar todas as marcações**.
+
+## YouTube – atalhos de velocidade (. , ;)
+
+Arquivo: [`youtube-velocidade-atalhos.user.js`](youtube-velocidade-atalhos.user.js)
+
+Com o vídeo **tocando**:
+
+| Tecla | Ação |
+| --- | --- |
+| `.` | acelera 1x (1x → 2x → 3x … até **10x**) |
+| `,` | desacelera 1x (até 1x) |
+| `;` | volta à velocidade normal (1x) |
+
+- Uma velocidade quebrada vai para o inteiro seguinte: de 1,25x, `.` vai para 2x e `,` para 1x.
+- Aparece um aviso "3x" no topo do player a cada mudança.
+- Com o vídeo **pausado**, as teclas ficam com o YouTube: `,` e `.` continuam voltando/avançando quadro a quadro.
+- `Shift+,` e `Shift+.` continuam sendo os atalhos originais do YouTube (passos de 0,25x).
+- Não age enquanto você digita (busca, comentários).
+- Até 4x a velocidade é aplicada pelo player do YouTube (o menu dele mostra o valor certo); acima disso, direto no vídeo, e o menu do YouTube continua mostrando 4x. Ao passar para o próximo vídeo, o YouTube aplica a velocidade do menu dele.
 
 ## YouTube: desativar atalho "/"
 
