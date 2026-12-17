@@ -1,6 +1,6 @@
 # Scripts Violentmonkey
 
-Userscripts para o [Violentmonkey](https://violentmonkey.github.io/) que melhoram o YouTube, o Instagram e o Futemax no navegador.
+Userscripts para o [Violentmonkey](https://violentmonkey.github.io/) que melhoram o YouTube, o Instagram, o Futemax e o Cuponomia no navegador.
 Testados no Google Chrome com Violentmonkey.
 
 | Script | O que faz | Instalar |
@@ -13,6 +13,7 @@ Testados no Google Chrome com Violentmonkey.
 | **Instagram – data e hora exatas nas postagens** | Acrescenta a data e hora exatas ao "3 h", "2 sem." etc., inclusive na aba Reels | [instalar](https://raw.githubusercontent.com/danilolsilva/scripts-violentmonkey/main/instagram-data-hora.user.js) |
 | **Instagram – corrige posts que abrem invisíveis** | Impede que o bloqueador de anúncios esconda posts normais por causa de comentários como "Adorei" | [instalar](https://raw.githubusercontent.com/danilolsilva/scripts-violentmonkey/main/instagram-posts-invisiveis.user.js) |
 | **Futemax – sem pop-ups e abas novas** | Bloqueia pop-unders e abas novas e roda os players em sandbox | [instalar](https://raw.githubusercontent.com/danilolsilva/scripts-violentmonkey/main/futemax-antipopup.user.js) |
+| **Cuponomia – clicar no cupom só copia o código** | Clicar no código copia o cupom e mostra "Copiado", sem abrir aba nova nem ir para a loja | [instalar](https://raw.githubusercontent.com/danilolsilva/scripts-violentmonkey/main/cuponomia-copiar-cupom.user.js) |
 | **YouTube – Exibição de data** *(de terceiros: kor-bim)* | Troca o "há X" pela data na busca, playlists, página do vídeo e Shorts | [Greasy Fork](https://greasyfork.org/scripts/561532) |
 
 ## Como instalar
@@ -144,6 +145,25 @@ O site abre pop-unders e abas novas no primeiro clique, e os players (iframes de
 - Marca com ⚠ as opções de player cujo player aninhado foi detectado pelo Windows Defender como malware (`Trojan:JS/Cryxos`). Dá para esconder essas opções trocando `riskyOptions` para `'hide'` no início do script.
 
 O `@match` pega todos os sites porque o script precisa rodar dentro dos iframes dos players, que estão em domínios que mudam o tempo todo. Na primeira linha ele verifica se está no Futemax (ou num iframe embutido nele) e, se não estiver, não faz nada.
+
+## Cuponomia – clicar no cupom só copia o código
+
+Arquivo: [`cuponomia-copiar-cupom.user.js`](cuponomia-copiar-cupom.user.js)
+
+No Cuponomia, clicar em "Ver Cupom" (ou no código) abre uma aba nova com a página do cupom e leva a aba atual para a loja. Com o script, o clique só:
+
+- **copia o código** para a área de transferência;
+- mostra o aviso **"✓ Copiado: CÓDIGO"** em cima do botão;
+- revela o código no botão, se ainda estava escondido atrás do "Ver Cupom".
+
+Detalhes:
+
+- Funciona na página de cada loja e na página inicial, inclusive em cupons carregados depois.
+- Clicar no código de um **cupom expirado** também copia (eles às vezes ainda funcionam).
+- **Ctrl/Shift+clique** no código e o clique no **título** do cupom continuam com o comportamento do site, para quem quiser ir para a loja pelo link do Cuponomia (com o cashback).
+- Botões de oferta ("Ver Desconto") não mudam.
+- Se o navegador não deixar copiar, o aviso fica vermelho e o código fica selecionado: é só apertar Ctrl+C.
+- Cupons que não trazem o código na página (por exemplo, exclusivos que pedem login ou a extensão) seguem o fluxo do site.
 
 ## Scripts de terceiros
 
